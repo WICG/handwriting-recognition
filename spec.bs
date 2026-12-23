@@ -142,6 +142,7 @@ Feature query interface provides allows web applications to query implementation
     hints: {
       alternatives: true,
       textContext: true,
+      recognitionType: ['text'],
       inputType: ['mouse', 'touch', 'stylus']
     }
   };
@@ -209,10 +210,9 @@ The same {{HandwritingModelConstraint}} can be used to invoke {{Navigator/create
   1. Return |p|.
 
 The implementation should follow these rules when converting to {{HandwritingRecognizerQueryResult}} and {{HandwritingHintsQueryResult}}:
-  * If the recognizer doesn't accept any hint, set {{HandwritingRecognizerQueryResult/hints}} to `null`.
-  * If a feature or hint isn't supported, set its attribute to `null`.
-  * If a enum hint is supported, set its attribute to the list of acceptable values.
-  * If a non-enum hint is supported, set its attribute to `true`.
+  * Set {{HandwritingRecognizerQueryResult/hints}} to a new {{HandwritingHintsQueryResult}}, even if the recognizer accepts no hints.
+  * Set each boolean member of either dictionary to `true` if the corresponding feature or hint is supported, and to `false` otherwise.
+  * Set each sequence member of {{HandwritingHintsQueryResult}} to the list of accepted values, or to an empty [=list=] if the hint is unsupported.
 
 </div>
 
@@ -705,9 +705,9 @@ dictionary HandwritingDrawingSegment {
   <dt><code>segmentationResult</code></dt>
   <dd>A list of {{HandwritingSegment}} that maps each recognized grapheme (a user-perceived character) to its composing strokes and points.
 
-  If the [=handwriting recognizer=] doesn't support text [=segmentation=], `null`.
+  If the [=handwriting recognizer=] doesn't support text [=segmentation=], this list is empty.
 
-  <p class="domintro non-normative">Web applications can use {{HandwritingRecognizerQueryResult/textSegmentation}} to check if this attribute will be null.</p>
+  <p class="domintro non-normative">Web applications can use {{HandwritingRecognizerQueryResult/textSegmentation}} to check whether the recognizer supports segmentation.</p>
   </dd>
 </dl>
 
