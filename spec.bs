@@ -120,7 +120,7 @@ Take the handwritten text "int" for example:
 
 The [=task source=] mentioned in this specification is the <dfn data-export id="handwriting-recognition-task-source">handwriting recognition task source</dfn>.
 
-When an algorithm <dfn data-export lt="queues a Handwriting Recognition API task">queues a Handwriting Recognition API task</dfn> |T|, the user agent *MUST* [=queue a global task=] |T| on the [=handwriting recognition task source=] using the [=/global object=] of [=ECMAScript/the current realm record=].
+When an algorithm <dfn data-export lt="queues a Handwriting Recognition API task">queues a Handwriting Recognition API task</dfn> |T| given an [=ECMAScript/realm=] |realm|, the user agent *MUST* [=queue a global task=] |T| on the [=handwriting recognition task source=] using the [=/global object=] of |realm|.
 
 Unless specified, the [=ECMAScript/realm=] for JavaScript objects constructed by algorithm steps is [=ECMAScript/the current realm record=].
 
@@ -194,15 +194,16 @@ The same {{HandwritingModelConstraint}} can be used to invoke {{Navigator/create
 
   1. If |constraint| doesn't have a {{HandwritingModelConstraint/languages}} member, return [=a promise rejected with=] a new {{TypeError}}.
   1. Let |p| be [=a new promise=].
+  1. Let |realm| be [=ECMAScript/the current realm record=].
   1. Run the following steps [=in parallel=]:
     1. <a lt="convert">Convert |constraint| into a suitable form for handwriting recognizer</a>.
     1. If any of the following is true:
       * |constraint|'s {{HandwritingModelConstraint/languages}} member is an empty [=list=].
       * The user agent can't find or create a platform-dependent [=handwriting recognizer=] that satisfies the converted |constraint|.
 
-      [=Queue a handwriting recognition API task=] to resolve |p| with `null` and abort the remaining steps.
+      [=Queue a handwriting recognition API task=] given |realm| to resolve |p| with `null` and abort the remaining steps.
 
-    1. Otherwise, [=queue a handwriting recognition API task=] to:
+    1. Otherwise, [=queue a handwriting recognition API task=] given |realm| to:
       1. Let |result| be a new {{HandwritingRecognizerQueryResult}}
       1. <a lt="convert">Convert the handwriting recognizer's feature description</a>, and populate all members of |result|.
       1. [=/Resolve=] |p| with |result|.
@@ -326,9 +327,10 @@ This method creates a {{HandwritingRecognizer}} object that satisfies the provid
 
   1. If |constraint| doesn't have a {{HandwritingModelConstraint/languages}} member, return [=a promise rejected with=] {{TypeError}}.
   1. Let |p| be [=a new promise=].
+  1. Let |realm| be [=ECMAScript/the current realm record=].
   1. Run the following steps [=in parallel=]:
     1. <a lt="convert">Convert |constraint| into a suitable form</a> for creating a platform-dependent [=handwriting recognizer=].
-    1. [=Queue a Handwriting Recognition API task=] to:
+    1. [=Queue a Handwriting Recognition API task=] given |realm| to:
       1. If the user agent can't create or prepare a [=handwriting recognizer=] to perform recognitions, [=/reject=] |p| with a new exception according to the failure cause:
         * If |constraint|'s {{HandwritingModelConstraint/languages}} is an empty [=list=], {{"NotSupportedError"}} {{DOMException}}.
         * If the user agent can't find a platform-dependent [=handwriting recognizer=] that satisfies the converted |constraint|, {{"NotSupportedError"}} {{DOMException}}.
@@ -336,7 +338,7 @@ This method creates a {{HandwritingRecognizer}} object that satisfies the provid
         * If the web application can retry calling this method, {{"OperationError"}}  {{DOMException}}.
         * For all other failure causes, {{"UnknownError"}} {{DOMException}}.
       1. Otherwise:
-        1. Let |result| be a new {{HandwritingRecognizer}} object.
+        1. Let |result| be a new {{HandwritingRecognizer}} object in |realm|.
         1. Associate |result| with the platform-dependent [=handwriting recognizer=] created in the previous step.
         1. Set |result|.[=HandwritingRecognizer/active=] flag to `true`.
         1. [=/Resolve=] |p| with |result|.
@@ -662,10 +664,12 @@ If the handwriting recognizer wasn't able to recognize anything, {{HandwritingDr
   1. If `this`.[=HandwritingDrawing/recognizer=].[=HandwritingRecognizer/active=] isn't true, return [=a promise rejected with=] {{"InvalidStateError"}} {{DOMException}}.
   1. If `this`.[=HandwritingDrawing/strokes=] is empty, return [=a promise resolved with=] a new empty [=list=].
   1. <a lt="convert">Convert `this` drawing into a format suitable</a> for [=handwriting recognizer=].
-  1. Let |p| be a new Promise, run the following step [=in parallel=]
+  1. Let |p| be [=a new promise=].
+  1. Let |realm| be [=ECMAScript/the current realm record=].
+  1. Run the following steps [=in parallel=]:
     1. Send the converted drawing to [=handwriting recognizer=].
     1. Wait for [=handwriting recognizer=] to return its predictions.
-    1. [=Queue a Handwriting Recognition API task=] to perform the following steps:
+    1. [=Queue a Handwriting Recognition API task=] given |realm| to perform the following steps:
       1. Let |result| be a list.
       1. [=list/For each=] returned prediction |pred|:
         1. <a lt="convert">Convert |pred| into</a> {{HandwritingPrediction}} |idl_pred|.
