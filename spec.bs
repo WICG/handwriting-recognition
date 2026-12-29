@@ -224,7 +224,7 @@ This is also used to create a handwriting recognizer in {{Navigator/createHandwr
 
 <dl>
   <dt><code>languages</code></dt>
-  <dd>A list of [[!BCP47]] language tags that describes the languages that the recognizer has to recognize.</dd>
+  <dd>A list of [[!BCP47]] language tags that describes the languages that the recognizer has to recognize.
 
   If more than one language is provided, the recognizer has to recognize all of them to satisfy the constraint.
 
@@ -233,6 +233,7 @@ This is also used to create a handwriting recognizer in {{Navigator/createHandwr
   <p class="domintro non-normative">Consider using the most specific language tag when the distinction between scripts matters. For example, use "az-Latn" if the application only needs to work with Azerbaijani in latin scripts.</p>
 
   <p class="domintro non-normative">Some recognizers only work with a single language. Consider creating one recognizer for each language for better interoperability.</p>
+  </dd>
 </dl>
 
 
@@ -259,7 +260,7 @@ Conventionally, the attribute names here matches the ones accepted in {{Handwrit
 
 <dl>
   <dt><code>recognitionType</code></dt>
-  <dd>A list of {{HandwritingRecognitionType}} enums describing the type of text that is likely to be drawn.</dd>
+  <dd>A list of {{HandwritingRecognitionType}} enums describing the type of text that is likely to be drawn.
 
   Hints don't guarantee the result transcriptions meet the description.
 
@@ -269,10 +270,10 @@ Conventionally, the attribute names here matches the ones accepted in {{Handwrit
     <dt><code>"per-character"</code></dt>
     <dd>The handwriting is made up of individual, unrelated graphemes (user-perceived characters). For example, serial numbers, license keys.</dd>
   </dl>
+  </dd>
 
   <dt><code>inputType</code></dt>
   <dd>A list of {{HandwritingInputType}} enums describing how the drawing is made.
-  </dd>
 
   <dl>
     <dt><code>"touch"</code></dt>
@@ -282,6 +283,7 @@ Conventionally, the attribute names here matches the ones accepted in {{Handwrit
     <dt><code>"mouse"</code></dt>
     <dd>Drawn with a mouse cursor.</dd>
   </dl>
+  </dd>
 
   <dt><code>textContext</code></dt>
   <dd>A boolean indicating if textContext is accepted. <code>textContext</code> is a string that contains the text shown to user, or previously recognized text that comes before the current drawing.</dd>
